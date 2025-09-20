@@ -36,7 +36,7 @@ export default function RootLayout({
             <SiteSidebar />
             <div className="flex flex-1 flex-col">
               <SiteHeader />
-              <main className="p-4 sm:px-6 sm:py-4">{children}</main>
+              <main className="px-8 py-6">{children}</main>
             </div>
           </div>
         </SidebarProvider>
