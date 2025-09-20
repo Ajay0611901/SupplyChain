@@ -27,9 +27,9 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <SidebarProvider>
-          <div className="relative flex min-h-screen w-full">
+          <div className="relative flex h-screen w-full overflow-hidden">
             <SiteSidebar />
-            <div className="flex flex-1 flex-col transition-all duration-300 ease-in-out">
+            <div className="flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
               <SiteHeader />
               <main className="px-8 py-6">{children}</main>
             </div>

@@ -24,7 +24,7 @@ const RiskPredictionOutputSchema = z.object({
       riskLevel: z.enum(['High', 'Medium', 'Low']).describe('The level of risk associated with the disruption.'),
       location: z.string().describe('The location affected by the disruption.'),
       description: z.string().describe('A description of the potential disruption.'),
-      affectedComponent: z.string().describe('The specific part of the supply chain affected.'),
+      affectedComponent: z.string().describe('The specific part of the supply chain affected, including the component in parentheses. e.g. "Component Sourcing (Memory Chips)"'),
       estimatedImpactDays: z.number().describe('The estimated number of days of impact.'),
       suggestedAction: z.string().describe('A suggested action to mitigate the risk.'),
     })
@@ -44,7 +44,11 @@ const riskPredictionPrompt = ai.definePrompt({
 
 Supply Chain Description: {{{supplyChainDescription}}}
 
-Based on the supply chain description, generate a list of potential risk alerts, including the risk level (High, Medium, Low), affected location, description of the disruption, the affected component of the supply chain, the estimated impact in days, and a suggested action to mitigate the risk.`,
+Based on the supply chain description, generate a list of 4-5 potential risk alerts with a focus on component sourcing.
+Include a variety of sourcing locations such as Taiwan, Vietnam, South Korea, India, and the USA.
+For each sourcing alert, specify the component being sourced in parentheses within the 'affectedComponent' field. For example: "Component Sourcing (Memory Chips)".
+
+Generate alerts including the risk level (High, Medium, Low), affected location, description of the disruption, the affected component of the supply chain, the estimated impact in days, and a suggested action to mitigate the risk.`,
 });
 
 const riskPredictionFlow = ai.defineFlow(

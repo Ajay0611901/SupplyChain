@@ -26,18 +26,22 @@ export function RiskHeatmapClient({ alerts }: RiskHeatmapClientProps) {
         alert.affectedComponent.toLowerCase().includes('manufacturing')
     );
 
-    const locationRisks: { [key: string]: 'High' | 'Medium' | 'Low' } = sourcingAlerts.reduce((acc, alert) => {
+    const locationRisks: { [key: string]: { risk: 'High' | 'Medium' | 'Low', component: string } } = sourcingAlerts.reduce((acc, alert) => {
         const location = alert.location;
-        const currentRisk = acc[location];
+        const currentRisk = acc[location]?.risk;
+        
+        const componentMatch = alert.affectedComponent.match(/\(([^)]+)\)/);
+        const component = componentMatch ? componentMatch[1] : '';
+
         if (!currentRisk) {
-            acc[location] = alert.riskLevel;
+            acc[location] = { risk: alert.riskLevel, component };
         } else if (alert.riskLevel === 'High') {
-            acc[location] = 'High';
+            acc[location] = { risk: 'High', component };
         } else if (alert.riskLevel === 'Medium' && currentRisk !== 'High') {
-            acc[location] = 'Medium';
+            acc[location] = { risk: 'Medium', component };
         }
         return acc;
-    }, {} as { [key: string]: 'High' | 'Medium' | 'Low' });
+    }, {} as { [key: string]: { risk: 'High' | 'Medium' | 'Low', component: string } });
 
     const locations = Object.keys(locationRisks);
 
@@ -51,17 +55,20 @@ export function RiskHeatmapClient({ alerts }: RiskHeatmapClientProps) {
       <CardContent className="flex-1 grid place-content-center">
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-center text-xs">
           {locations.map(loc => {
-            const riskLevel = locationRisks[loc] || 'Low';
+            const riskInfo = locationRisks[loc];
+            if (!riskInfo) return null;
+            const riskLevel = riskInfo.risk;
             return (
               <div
                 key={loc}
                 className={cn(
-                  'p-2 rounded-md text-white font-semibold text-shadow-sm',
+                  'p-2 rounded-md text-white font-semibold text-shadow-sm flex flex-col justify-center items-center min-h-[50px]',
                    riskColors[riskLevel] || 'bg-muted-foreground/30'
                 )}
                 title={`${loc} - ${riskLevel} Risk`}
               >
-                {loc}
+                <span>{loc}</span>
+                {riskInfo.component && <span className="font-normal opacity-80 text-white/90">({riskInfo.component})</span>}
               </div>
             )
           })}
