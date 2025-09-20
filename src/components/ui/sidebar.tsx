@@ -148,6 +148,7 @@ const SidebarProvider = React.forwardRef<
               className
             )}
             ref={ref}
+            data-state={state}
             {...props}
           >
             {children}
@@ -318,7 +319,6 @@ const SidebarInset = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"main">
 >(({ className, ...props }, ref) => {
-  const { state } = useSidebar();
 
   return (
     <main
@@ -569,7 +569,7 @@ const SidebarMenuButton = React.forwardRef<
         className={cn(
           sidebarMenuButtonVariants({ variant, size }),
           "group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:w-full group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:justify-start",
-          "group-data-[state=collapsed]/sidebar-wrapper:w-10 group-data-[state=collapsed]/sidebar-wrapper:justify-center",
+          "group-data-[state=collapsed]/sidebar-wrapper:w-10 group-data-[state=collapsed]/sidebar-wrapper:justify-center group-data-[state=collapsed]/sidebar-wrapper:p-0 group-data-[state=collapsed]/sidebar-wrapper:gap-0",
           '[&>span:last-child]:truncate',
           "group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:[&>span:last-child]:inline",
           "group-data-[state=collapsed]/sidebar-wrapper:[&>span:last-child]:hidden",
@@ -777,3 +777,5 @@ export {
   SidebarTrigger,
   useSidebar,
 }
+
+    
