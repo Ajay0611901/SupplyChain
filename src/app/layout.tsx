@@ -5,8 +5,8 @@ import { ClientLayout } from '@/components/layout/client-layout';
 
 export const metadata: Metadata = {
   title: 'SupplyChain AI',
-  description:
-    'AI-powered platform for predictive and resilient supply chains.',
+  description: 'AI-powered platform for predictive and resilient supply chains.',
+  icons: [{ rel: 'icon', url: '/favicon.ico' }],
 };
 
 export default function RootLayout({
