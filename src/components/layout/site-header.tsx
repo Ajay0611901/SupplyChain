@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   FileText,
   Home,
+  PanelLeft,
 } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
@@ -27,7 +28,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Icons } from '../icons';
-import { SidebarTrigger, useSidebar } from '../ui/sidebar';
+import { SidebarTrigger } from '../ui/sidebar';
 import { cn } from '@/lib/utils';
 
 const notifications = [
@@ -51,29 +52,26 @@ const notifications = [
 ];
 
 export function SiteHeader() {
-  const { state } = useSidebar();
-
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-lg sm:px-6">
       <div className="flex items-center gap-2">
          <SidebarTrigger className="sm:hidden" />
           <Link
             href="/"
-            className={cn(
-                "group flex h-10 shrink-0 items-center justify-center gap-2 text-lg font-semibold md:text-base",
-                "transition-all duration-300 ease-in-out",
-                "opacity-0 group-data-[state=expanded]/sidebar-wrapper:sm:opacity-100 group-data-[state=collapsed]/sidebar-wrapper:sm:opacity-0 sm:-translate-x-14"
-            )}
+            className="hidden lg:block"
             >
             <Icons.logo className="h-6 w-auto text-foreground" />
             <span className="sr-only">SupplyChain AI</span>
           </Link>
       </div>
 
-       <div className="hidden items-center gap-2 sm:flex">
+       <div className="flex items-center gap-2 sm:hidden">
         <Sheet>
           <SheetTrigger asChild>
-            <SidebarTrigger variant="ghost" size="icon" className="hidden" />
+            <Button variant="ghost" size="icon">
+              <PanelLeft />
+              <span className="sr-only">Toggle Sidebar</span>
+            </Button>
           </SheetTrigger>
           <SheetContent side="left" className="sm:max-w-xs">
             <nav className="grid gap-6 text-lg font-medium">
