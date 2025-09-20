@@ -52,10 +52,10 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-lg sm:px-6">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 sm:hidden">
         <Sheet>
           <SheetTrigger asChild>
-            <SidebarTrigger className="sm:hidden" variant="outline" size="icon" />
+            <SidebarTrigger variant="outline" size="icon" />
           </SheetTrigger>
           <SheetContent side="left" className="sm:max-w-xs">
             <nav className="grid gap-6 text-lg font-medium">
@@ -89,7 +89,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 href="/alternate-suppliers"
-                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text_foreground"
               >
                 <Users className="h-5 w-5" />
                 Suppliers
@@ -97,12 +97,13 @@ export function SiteHeader() {
             </nav>
           </SheetContent>
         </Sheet>
-        {state === 'collapsed' && (
-           <Link href="/" className="hidden sm:block">
-            <Icons.logo className="h-6 w-auto text-foreground" />
-          </Link>
-        )}
       </div>
+      
+      {state === 'collapsed' && (
+        <Link href="/" className="hidden sm:block mr-4">
+          <Icons.logo className="h-6 w-auto text-foreground" />
+        </Link>
+      )}
 
       <div className="relative ml-auto flex-1 md:grow-0">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
