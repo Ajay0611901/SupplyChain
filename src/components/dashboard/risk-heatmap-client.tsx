@@ -47,7 +47,7 @@ export function RiskHeatmapClient({ alerts }: RiskHeatmapClientProps) {
         <CardTitle>Global Risk Heatmap</CardTitle>
         <CardDescription>AI-assessed risk by region.</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col justify-center">
+      <CardContent className="flex-1 grid place-content-center">
         <div className="grid grid-cols-4 gap-2 text-center text-xs">
           {locations.map(loc => {
             const riskLevel = locationRisks[loc] || 'Low';
