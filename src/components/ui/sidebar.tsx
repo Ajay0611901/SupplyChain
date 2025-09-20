@@ -235,7 +235,7 @@ const Sidebar = React.forwardRef<
             "fixed inset-y-0 z-20 flex h-svh flex-col",
             "duration-300 transition-[width] ease-in-out",
             "w-[--sidebar-width-icon]",
-            (state === 'expanded' || isHovered) && "w-[--sidebar-width]",
+            state === 'expanded' && "w-[--sidebar-width]",
             side === "left" ? "left-0" : "right-0",
             variant === "floating" || variant === "inset"
               ? "p-2"
@@ -253,7 +253,7 @@ const Sidebar = React.forwardRef<
           className={cn(
             "hidden md:block",
             "w-[--sidebar-width-icon]",
-            (state === 'expanded' || isHovered) && "w-[--sidebar-width]",
+            state === 'expanded' && "w-[--sidebar-width]",
             "duration-300 transition-[width] ease-in-out"
           )}
         />
@@ -324,8 +324,6 @@ const SidebarInset = React.forwardRef<
   React.ComponentProps<"main">
 >(({ className, ...props }, ref) => {
   const { state } = useSidebar();
-  const [isHovered, setIsHovered] = React.useState(false);
-  const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
 
   return (
     <main
@@ -333,7 +331,7 @@ const SidebarInset = React.forwardRef<
       className={cn(
         "relative flex min-h-svh flex-1 flex-col bg-background transition-[margin-left] duration-300 ease-in-out",
         "md:ml-[--sidebar-width-icon]",
-        effectiveState === 'expanded' && "md:ml-[--sidebar-width]",
+        state === 'expanded' && "md:ml-[--sidebar-width]",
         className
       )}
       {...props}
@@ -571,8 +569,6 @@ const SidebarMenuButton = React.forwardRef<
   ) => {
     const Comp = asChild ? Slot : "button"
     const { isMobile, state } = useSidebar()
-    const [isHovered, setIsHovered] = React.useState(false);
-    const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
 
     const button = (
       <Comp
@@ -582,9 +578,9 @@ const SidebarMenuButton = React.forwardRef<
         data-active={isActive}
         className={cn(
             sidebarMenuButtonVariants({ variant, size }),
-            effectiveState === 'collapsed' && 'w-10 justify-center gap-0 p-2',
+            state === 'collapsed' && 'w-10 justify-center p-2',
             '[&>span:last-child]:truncate',
-            effectiveState === 'collapsed' && '[&>span:last-child]:hidden',
+            state === 'collapsed' && '[&>span:last-child]:hidden',
             '[&>svg]:size-4 [&>svg]:shrink-0',
             className
         )}
@@ -608,7 +604,7 @@ const SidebarMenuButton = React.forwardRef<
         <TooltipContent
           side="right"
           align="center"
-          hidden={effectiveState !== "collapsed" && !isMobile}
+          hidden={state !== "collapsed" && !isMobile}
           {...tooltip}
         />
       </Tooltip>
