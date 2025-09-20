@@ -41,14 +41,14 @@ export function RiskVisualizationClient({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Disruption Impact by Location</CardTitle>
+        <CardTitle>Disruption Impact</CardTitle>
         <CardDescription>
-          Estimated delay in days caused by potential disruptions.
+          Estimated delay in days by location.
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="h-64 w-full">
-          <BarChart accessibilityLayer data={chartData}>
+        <ChartContainer config={chartConfig} className="h-40 w-full">
+          <BarChart accessibilityLayer data={chartData} margin={{ top: 0, right: 0, left: -20, bottom: -10 }}>
             <CartesianGrid vertical={false} />
             <XAxis
               dataKey="location"

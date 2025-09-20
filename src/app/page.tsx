@@ -3,6 +3,8 @@ import type { RiskAlert } from '@/lib/types';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { RiskAlertsClient } from '@/components/dashboard/risk-alerts-client';
 import { RiskVisualizationClient } from '@/components/dashboard/risk-visualization-client';
+import { RiskHeatmapClient } from '@/components/dashboard/risk-heatmap-client';
+
 import {
   AlertTriangle,
   ShieldCheck,
@@ -57,9 +59,14 @@ export default async function DashboardPage() {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <RiskVisualizationClient alerts={alerts} />
-        <RiskAlertsClient alerts={alerts} />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+            <RiskAlertsClient alerts={alerts} />
+        </div>
+        <div className="space-y-6">
+            <RiskVisualizationClient alerts={alerts} />
+            <RiskHeatmapClient alerts={alerts} />
+        </div>
       </div>
     </div>
   );
