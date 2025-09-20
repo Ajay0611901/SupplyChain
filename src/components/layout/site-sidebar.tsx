@@ -47,12 +47,12 @@ const topMenuItems = [
 
 const bottomMenuItems = [
     {
-        href: '#',
+        href: '/help',
         icon: CircleHelp,
         label: 'Help',
     },
     {
-        href: '#',
+        href: '/settings',
         icon: Settings,
         label: 'Settings',
     }
