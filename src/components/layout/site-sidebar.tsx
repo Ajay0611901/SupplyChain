@@ -10,7 +10,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
-  SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
 import {
@@ -21,12 +20,9 @@ import {
   Settings,
   CircleHelp,
   FileText,
-  ChevronsRightLeft
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
-import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '../ui/button';
 
 const menuItems = [
   {
@@ -56,64 +52,93 @@ const menuItems = [
   },
 ];
 
+const MenuItem = ({ icon: Icon, text, isExpanded, href, isActive }) => {
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        asChild
+        isActive={isActive}
+        tooltip={{ children: text }}
+        className="justify-center"
+      >
+        <Link href={href}>
+          <Icon />
+          <span
+            className={`ml-4 transition-opacity duration-300 ${
+              isExpanded ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            {text}
+          </span>
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  );
+};
+
+
 export function SiteSidebar() {
   const pathname = usePathname();
-  const { toggleSidebar, state } = useSidebar();
+  const { open: isExpanded, setOpen } = useSidebar();
 
   return (
-    <Sidebar
-      className="hidden border-r sm:flex"
-      collapsible="icon"
-      variant="sidebar"
+    <div
+      className={`relative bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out ${
+        isExpanded ? 'w-64' : 'w-20'
+      }`}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
     >
-      <SidebarHeader className="h-14 flex items-center justify-center p-2">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
-          <Icons.logo className="h-6 w-auto text-sidebar-foreground opacity-0 group-data-[state=expanded]/sidebar-wrapper:opacity-100 transition-opacity duration-200" />
-        </Link>
+        <SidebarHeader className="h-14 flex items-center justify-center p-2">
+            <h1 className="text-2xl font-bold text-center">
+            {isExpanded ? (
+                <Icons.logo className="h-6 w-auto text-sidebar-foreground" />
+            ) : (
+                <Icons.logo className="h-6 w-auto text-sidebar-foreground" />
+            )}
+            </h1>
       </SidebarHeader>
       <SidebarContent className="flex-1">
         <SidebarMenu>
           {menuItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <SidebarMenuButton
-                asChild
+            <MenuItem 
+                key={item.href}
+                href={item.href}
+                icon={item.icon} 
+                text={item.label}
+                isExpanded={isExpanded}
                 isActive={pathname === item.href}
-                tooltip={{ children: item.label }}
-              >
-                <Link href={item.href}>
-                  <item.icon />
-                  <span>{item.label}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            />
           ))}
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="mt-auto">
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip={{ children: 'Help' }}>
-              <Link href="#">
-                <CircleHelp />
-                <span>Help</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip={{ children: 'Settings' }}>
-              <Link href="#">
-                <Settings />
-                <span>Settings</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+            <MenuItem 
+                href="#"
+                icon={CircleHelp} 
+                text="Help"
+                isExpanded={isExpanded}
+                isActive={false}
+            />
+            <MenuItem 
+                href="#"
+                icon={Settings} 
+                text="Settings"
+                isExpanded={isExpanded}
+                isActive={false}
+            />
         </SidebarMenu>
         <div className="flex items-center gap-3 p-3 border-t border-sidebar-border">
           <Avatar className="h-9 w-9">
             <AvatarImage src="https://picsum.photos/seed/1/100/100" data-ai-hint="person face" />
             <AvatarFallback>AD</AvatarFallback>
           </Avatar>
-          <div className="flex flex-col group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:opacity-100 md:group-data-[state=collapsed]/sidebar-wrapper:opacity-0 transition-opacity duration-200">
+           <div className={`
+              flex flex-col
+              transition-opacity duration-300 
+              ${isExpanded ? 'opacity-100' : 'opacity-0'}
+            `}>
             <span className="text-sm font-medium text-sidebar-foreground">
               Alex Duran
             </span>
@@ -123,6 +148,6 @@ export function SiteSidebar() {
           </div>
         </div>
       </SidebarFooter>
-    </Sidebar>
+    </div>
   );
 }
