@@ -60,15 +60,13 @@ export default async function DashboardPage() {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-1">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="lg:col-span-2">
             <RiskAlertsClient alerts={alerts} supplyChainDescription={supplyChainDescription} />
         </div>
-         <div className="lg:col-span-1">
-            <RiskVisualizationClient alerts={alerts} />
-        </div>
-        <div className="lg:col-span-1">
-            <RiskHeatmapClient alerts={alerts} />
+        <div className="flex flex-col gap-6">
+          <RiskVisualizationClient alerts={alerts} />
+          <RiskHeatmapClient alerts={alerts} />
         </div>
       </div>
     </div>
