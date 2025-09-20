@@ -7,7 +7,6 @@ import {
   Users,
   BrainCircuit,
   Truck,
-  LayoutDashboard,
 } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
@@ -26,6 +25,7 @@ import {
 } from '@/components/ui/popover';
 import { Icons } from '../icons';
 import { SidebarTrigger, useSidebar } from '../ui/sidebar';
+import { LayoutDashboard } from 'lucide-react';
 
 const notifications = [
   {
