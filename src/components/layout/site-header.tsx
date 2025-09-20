@@ -62,7 +62,7 @@ export function SiteHeader() {
             className={cn(
                 "group flex h-10 shrink-0 items-center justify-center gap-2 text-lg font-semibold md:text-base",
                 "transition-all duration-300 ease-in-out",
-                state === 'expanded' && "sm:-translate-x-10 sm:opacity-0"
+                "opacity-0 group-data-[state=expanded]/sidebar-wrapper:sm:opacity-100 group-data-[state=collapsed]/sidebar-wrapper:sm:opacity-0 sm:-translate-x-14"
             )}
             >
             <Icons.logo className="h-6 w-auto text-foreground" />

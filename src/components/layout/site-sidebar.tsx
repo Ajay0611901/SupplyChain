@@ -11,6 +11,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarTrigger,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import {
   Home,
@@ -20,10 +21,12 @@ import {
   Settings,
   CircleHelp,
   FileText,
+  ChevronsRightLeft
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '../ui/button';
 
 const menuItems = [
   {
@@ -55,6 +58,7 @@ const menuItems = [
 
 export function SiteSidebar() {
   const pathname = usePathname();
+  const { toggleSidebar, state } = useSidebar();
 
   return (
     <Sidebar
@@ -64,7 +68,7 @@ export function SiteSidebar() {
     >
       <SidebarHeader className="h-14 items-center justify-center p-2">
         <Link href="/" className="flex items-center gap-2 font-semibold">
-          <Icons.logo className="h-6 w-auto text-sidebar-foreground" />
+          <Icons.logo className="h-6 w-auto text-sidebar-foreground group-data-[state=collapsed]:group-hover:opacity-0 group-data-[state=expanded]:opacity-100 transition-opacity duration-200" />
         </Link>
       </SidebarHeader>
       <SidebarContent className="flex-1">
@@ -103,13 +107,19 @@ export function SiteSidebar() {
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
+          <SidebarMenuItem>
+             <SidebarMenuButton onClick={toggleSidebar} tooltip={{children: state === 'expanded' ? 'Collapse' : 'Expand'}}>
+                <ChevronsRightLeft />
+                <span>{state === 'expanded' ? 'Collapse' : 'Expand'}</span>
+             </SidebarMenuButton>
+          </SidebarMenuItem>
         </SidebarMenu>
-        <div className="flex items-center gap-2 p-3">
-          <Avatar className="h-8 w-8">
+        <div className="flex items-center gap-3 p-3 border-t border-sidebar-border">
+          <Avatar className="h-9 w-9">
             <AvatarImage src="https://picsum.photos/seed/1/100/100" data-ai-hint="person face" />
             <AvatarFallback>AD</AvatarFallback>
           </Avatar>
-          <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+          <div className="flex flex-col group-data-[state=collapsed]:group-hover:opacity-100 md:group-data-[state=collapsed]:opacity-0 transition-opacity duration-200">
             <span className="text-sm font-medium text-sidebar-foreground">
               Alex Duran
             </span>
