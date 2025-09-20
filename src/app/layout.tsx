@@ -6,7 +6,7 @@ import { SiteHeader } from '@/components/layout/site-header';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'SupplyChainAI',
+  title: 'ChainSecure AI',
   description:
     'AI-powered platform for predictive and resilient supply chains.',
 };

@@ -1,9 +1,12 @@
 import type {
-  RiskAlertsOutput,
-  AlternateSupplierSuggestionsOutput,
-} from '@/ai/flows/risk-alert-dashboard';
+  RiskPredictionOutput,
+} from '@/ai/chainsecure-ai/risk-prediction';
+import type {
+  AlternateSupplierSuggestionsOutput
+} from '@/ai/chainsecure-ai/alternate-supplier-suggestions';
 
-export type RiskAlert = RiskAlertsOutput['alerts'][0];
+
+export type RiskAlert = RiskPredictionOutput['alerts'][0];
 export type AlternateSupplier =
   AlternateSupplierSuggestionsOutput['suggestions'][0];
 

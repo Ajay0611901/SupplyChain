@@ -1,6 +1,6 @@
 import { config } from 'dotenv';
 config();
 
-import '@/ai/flows/scenario-simulation.ts';
-import '@/ai/flows/risk-alert-dashboard.ts';
-import '@/ai/flows/alternate-supplier-suggestions.ts';
+import '@/ai/chainsecure-ai/scenario-simulation.ts';
+import '@/ai/chainsecure-ai/risk-prediction.ts';
+import '@/ai/chainsecure-ai/alternate-supplier-suggestions.ts';

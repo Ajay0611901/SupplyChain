@@ -1,4 +1,4 @@
-import { getRiskAlerts } from '@/ai/flows/risk-alert-dashboard';
+import { getRiskPredictions } from '@/ai/chainsecure-ai/risk-prediction';
 import type { RiskAlert } from '@/lib/types';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { RiskAlertsClient } from '@/components/dashboard/risk-alerts-client';
@@ -13,7 +13,7 @@ import {
 export default async function DashboardPage() {
   const supplyChainDescription =
     'A global electronics company sourcing components from Asia, assembling in Mexico, and selling in North America and Europe.';
-  const riskData = await getRiskAlerts({ supplyChainDescription });
+  const riskData = await getRiskPredictions({ supplyChainDescription });
 
   const alerts = riskData.alerts || [];
 
