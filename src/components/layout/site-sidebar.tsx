@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  SidebarProvider,
   useSidebar,
 } from '@/components/ui/sidebar';
 import {
@@ -62,11 +61,9 @@ const bottomMenuItems = [
 const MenuItem = ({ icon: Icon, text, isExpanded, href, isActive }) => {
   return (
     <Link href={href} className={`flex items-center p-3 rounded-lg hover:bg-sidebar-accent ${isActive ? 'bg-sidebar-accent' : ''}`}>
-      {/* Icon is always visible */}
       <div className="flex-shrink-0 w-6 h-6 text-sidebar-foreground">
         <Icon size={20} />
       </div>
-      {/* Text fades in and out */}
       <span
         className={`
           ml-4 whitespace-nowrap text-sidebar-foreground
@@ -96,10 +93,8 @@ export function SiteSidebar() {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      {/* Main container for both top and bottom items */}
       <div className="flex flex-col justify-between flex-1 px-2">
         
-        {/* Top Section: Title and Main Menu */}
         <div>
           <div className="p-4 h-14 flex items-center justify-center">
             <h1 className="text-xl font-bold whitespace-nowrap text-sidebar-foreground">
@@ -120,7 +115,6 @@ export function SiteSidebar() {
           </nav>
         </div>
 
-        {/* Bottom Section: Settings and Profile */}
         <div className="pb-4">
           <nav className="space-y-1">
             {bottomMenuItems.map((item) => (
