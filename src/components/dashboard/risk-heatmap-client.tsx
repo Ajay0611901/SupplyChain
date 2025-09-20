@@ -21,7 +21,12 @@ const riskColors: { [key: string]: string } = {
 }
 
 export function RiskHeatmapClient({ alerts }: RiskHeatmapClientProps) {
-    const locationRisks: { [key: string]: 'High' | 'Medium' | 'Low' } = alerts.reduce((acc, alert) => {
+    const sourcingAlerts = alerts.filter(alert => 
+        alert.affectedComponent.toLowerCase().includes('sourcing') || 
+        alert.affectedComponent.toLowerCase().includes('manufacturing')
+    );
+
+    const locationRisks: { [key: string]: 'High' | 'Medium' | 'Low' } = sourcingAlerts.reduce((acc, alert) => {
         const location = alert.location;
         const currentRisk = acc[location];
         if (!currentRisk) {
@@ -41,7 +46,7 @@ export function RiskHeatmapClient({ alerts }: RiskHeatmapClientProps) {
     <Card className="flex-1 flex flex-col">
       <CardHeader>
         <CardTitle>Global Risk Heatmap</CardTitle>
-        <CardDescription>AI-assessed risk by affected location.</CardDescription>
+        <CardDescription>AI-assessed risk by component sourcing location.</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 grid place-content-center">
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-center text-xs">
