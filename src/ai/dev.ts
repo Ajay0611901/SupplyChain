@@ -6,3 +6,4 @@ config();
 import '@/ai/supply-chain-ai/scenario-simulation.ts';
 import '@/ai/supply-chain-ai/risk-prediction.ts';
 import '@/ai/supply-chain-ai/alternate-supplier-suggestions.ts';
+import '@/ai/supply-chain-ai/risk-drilldown.ts';
