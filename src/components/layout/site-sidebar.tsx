@@ -88,7 +88,7 @@ export function SiteSidebar() {
   return (
     <div
       className={cn(
-        "relative bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out flex flex-col h-screen",
+        "hidden sm:flex relative bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out flex-col h-screen",
         open ? 'w-64' : 'w-20'
       )}
     >

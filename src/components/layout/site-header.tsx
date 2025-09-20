@@ -7,7 +7,6 @@ import {
   Users,
   BrainCircuit,
   Truck,
-  LayoutDashboard,
   FileText,
   Home,
   PanelLeft,
@@ -28,7 +27,6 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Icons } from '../icons';
-import { SidebarTrigger } from '../ui/sidebar';
 import { cn } from '@/lib/utils';
 
 const notifications = [
@@ -54,17 +52,6 @@ const notifications = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-lg sm:px-6">
-      <div className="flex items-center gap-2">
-         <SidebarTrigger className="sm:hidden" />
-          <Link
-            href="/"
-            className="hidden lg:block"
-            >
-            <Icons.logo className="h-6 w-auto text-foreground" />
-            <span className="sr-only">SupplyChain AI</span>
-          </Link>
-      </div>
-
        <div className="flex items-center gap-2 sm:hidden">
         <Sheet>
           <SheetTrigger asChild>
@@ -120,6 +107,12 @@ export function SiteHeader() {
             </nav>
           </SheetContent>
         </Sheet>
+        <Link
+            href="/"
+            >
+            <Icons.logo className="h-6 w-auto text-foreground" />
+            <span className="sr-only">SupplyChain AI</span>
+          </Link>
       </div>
 
       <div className="relative ml-auto flex-1 md:grow-0">

@@ -55,13 +55,7 @@ const SidebarProvider = React.forwardRef<
     ref
   ) => {
 
-    const [_open, _setOpen] = React.useState(() => {
-      if (typeof window === 'undefined') return defaultOpen;
-      const cookie = document.cookie
-        .split('; ')
-        .find((row) => row.startsWith(`${SIDEBAR_COOKIE_NAME}=`));
-      return cookie ? cookie.split('=')[1] === 'true' : defaultOpen;
-    });
+    const [_open, _setOpen] = React.useState(defaultOpen);
 
     const open = openProp ?? _open;
     const setOpen = React.useCallback(
@@ -72,8 +66,6 @@ const SidebarProvider = React.forwardRef<
         } else {
           _setOpen(openState);
         }
-
-        document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
       },
       [setOpenProp, open]
     );
@@ -81,6 +73,20 @@ const SidebarProvider = React.forwardRef<
     const toggleSidebar = React.useCallback(() => {
       setOpen((open) => !open);
     }, [setOpen]);
+
+    React.useEffect(() => {
+      if (typeof window === 'undefined') return;
+      const cookie = document.cookie
+        .split('; ')
+        .find((row) => row.startsWith(`${SIDEBAR_COOKIE_NAME}=`));
+      
+      const cookieValue = cookie ? cookie.split('=')[1] === 'true' : defaultOpen;
+      setOpen(cookieValue);
+    }, [defaultOpen, setOpen]);
+    
+    React.useEffect(() => {
+      document.cookie = `${SIDEBAR_COOKIE_NAME}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+    }, [open]);
 
     React.useEffect(() => {
       const handleKeyDown = (event: KeyboardEvent) => {
