@@ -119,7 +119,7 @@ export function SiteSidebar() {
             <DropdownMenuTrigger asChild>
                <Button variant="ghost" className="w-full justify-start h-auto flex items-center gap-3 p-3 rounded-none">
                 <Avatar className="h-9 w-9">
-                  <AvatarImage src="https://picsum.photos/seed/1/100/100" data-ai-hint="person face" />
+                  <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026024d" data-ai-hint="person face" />
                   <AvatarFallback>AD</AvatarFallback>
                 </Avatar>
                 <div className={cn(

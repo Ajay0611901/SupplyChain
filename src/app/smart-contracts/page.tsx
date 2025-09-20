@@ -80,9 +80,22 @@ function SmartContractForm() {
   }
 
   const totalValue = form.watch('quantity') * form.watch('pricePerUnit');
+  const hasSupplier = !!searchParams.get('supplierName');
 
   return (
     <div className="space-y-6">
+       {!hasSupplier && (
+        <Card className="text-center text-muted-foreground py-10 border-2 border-dashed">
+            <CardContent className="flex flex-col items-center gap-2">
+              <FileText className="mx-auto h-12 w-12" />
+              <h3 className="mt-2 text-sm font-semibold">No supplier selected</h3>
+              <p className="mt-1 text-sm">Please find an alternate supplier first to draft a contract.</p>
+              <Button variant="outline" asChild className="mt-4">
+                  <a href="/alternate-suppliers">Find Suppliers</a>
+              </Button>
+            </CardContent>
+        </Card>
+      )}
       <Card>
         <CardHeader>
           <CardTitle>Draft Smart Contract</CardTitle>
@@ -106,7 +119,7 @@ function SmartContractForm() {
                         <FormItem>
                           <FormLabel>Part Name</FormLabel>
                           <FormControl>
-                            <Input {...field} readOnly />
+                            <Input {...field} readOnly={!hasSupplier} />
                           </FormControl>
                         </FormItem>
                       )}
@@ -118,7 +131,7 @@ function SmartContractForm() {
                         <FormItem>
                           <FormLabel>Supplier</FormLabel>
                           <FormControl>
-                            <Input {...field} readOnly />
+                            <Input {...field} readOnly={!hasSupplier} />
                           </FormControl>
                         </FormItem>
                       )}
@@ -131,7 +144,7 @@ function SmartContractForm() {
                             <FormItem>
                             <FormLabel>Quantity</FormLabel>
                             <FormControl>
-                                <Input type="number" {...field} />
+                                <Input type="number" {...field} readOnly={!hasSupplier} />
                             </FormControl>
                              <FormMessage />
                             </FormItem>
@@ -144,7 +157,7 @@ function SmartContractForm() {
                             <FormItem>
                             <FormLabel>Price/Unit ($)</FormLabel>
                             <FormControl>
-                                <Input type="number" step="0.01" {...field} />
+                                <Input type="number" step="0.01" {...field} readOnly={!hasSupplier} />
                             </FormControl>
                              <FormMessage />
                             </FormItem>
@@ -169,7 +182,7 @@ function SmartContractForm() {
                                 <FormItem>
                                 <FormLabel>Delivery Deadline</FormLabel>
                                 <FormControl>
-                                    <Input type="date" {...field} />
+                                    <Input type="date" {...field} readOnly={!hasSupplier} />
                                 </FormControl>
                                  <FormMessage />
                                 </FormItem>
@@ -182,7 +195,7 @@ function SmartContractForm() {
                                 <FormItem>
                                 <FormLabel>Payment Terms</FormLabel>
                                 <FormControl>
-                                    <Textarea className="resize-none" {...field} />
+                                    <Textarea className="resize-none" {...field} readOnly={!hasSupplier} />
                                 </FormControl>
                                  <FormMessage />
                                 </FormItem>
@@ -195,7 +208,7 @@ function SmartContractForm() {
                                 <FormItem>
                                 <FormLabel>Inspection Period (Days)</FormLabel>
                                 <FormControl>
-                                    <Input type="number" {...field} />
+                                    <Input type="number" {...field} readOnly={!hasSupplier} />
                                 </FormControl>
                                 <FormDescription>Days to inspect goods after delivery before payment release.</FormDescription>
                                  <FormMessage />
@@ -222,7 +235,7 @@ function SmartContractForm() {
                   </p>
                 </div>
               ) : (
-                <Button type="submit" disabled={loading}>
+                <Button type="submit" disabled={loading || !hasSupplier}>
                     {loading ? (
                     <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
                     ) : (
@@ -241,16 +254,6 @@ function SmartContractForm() {
           </Form>
         </CardContent>
       </Card>
-       {!searchParams.get('supplierName') && (
-        <div className="text-center text-muted-foreground py-10 border-2 border-dashed rounded-lg">
-            <FileText className="mx-auto h-12 w-12" />
-            <h3 className="mt-2 text-sm font-semibold">No supplier selected</h3>
-            <p className="mt-1 text-sm">Please find an alternate supplier first to draft a contract.</p>
-            <Button variant="outline" asChild className="mt-4">
-                <a href="/alternate-suppliers">Find Suppliers</a>
-            </Button>
-        </div>
-      )}
     </div>
   );
 }
