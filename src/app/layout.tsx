@@ -1,8 +1,6 @@
-'use client';
-
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { Providers } from './providers';
 import { SiteSidebar } from '@/components/layout/site-sidebar';
 import { SiteHeader } from '@/components/layout/site-header';
 
@@ -26,7 +24,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
+        <Providers>
           <div className="relative flex min-h-screen w-full">
             <SiteSidebar />
             <div className="flex flex-1 flex-col">
@@ -34,7 +32,7 @@ export default function RootLayout({
               <main className="px-8 py-6">{children}</main>
             </div>
           </div>
-        </SidebarProvider>
+        </Providers>
         <Toaster />
       </body>
     </html>
