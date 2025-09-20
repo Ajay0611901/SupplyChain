@@ -7,7 +7,7 @@ import * as z from 'zod';
 import {
   getAlternateSupplierSuggestions,
   type AlternateSupplierSuggestionsOutput,
-} from '@/ai/chainsecure-ai/alternate-supplier-suggestions';
+} from '@/ai/supply-chain-ai/alternate-supplier-suggestions';
 import { Button } from '@/components/ui/button';
 import {
   Form,

@@ -1,9 +1,9 @@
 import type {
   RiskPredictionOutput,
-} from '@/ai/chainsecure-ai/risk-prediction';
+} from '@/ai/supply-chain-ai/risk-prediction';
 import type {
   AlternateSupplierSuggestionsOutput
-} from '@/ai/chainsecure-ai/alternate-supplier-suggestions';
+} from '@/ai/supply-chain-ai/alternate-supplier-suggestions';
 
 
 export type RiskAlert = RiskPredictionOutput['alerts'][0];

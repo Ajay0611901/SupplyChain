@@ -1,4 +1,4 @@
-import { getRiskPredictions } from '@/ai/chainsecure-ai/risk-prediction';
+import { getRiskPredictions } from '@/ai/supply-chain-ai/risk-prediction';
 import type { RiskAlert } from '@/lib/types';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { RiskAlertsClient } from '@/components/dashboard/risk-alerts-client';

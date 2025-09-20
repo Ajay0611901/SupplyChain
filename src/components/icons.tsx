@@ -17,7 +17,7 @@ export const Icons = {
         fontWeight="600"
         fill="currentColor"
       >
-        ChainSecure
+        SupplyChain
         <tspan
           fontFamily="'Inter', sans-serif"
           fontSize="16"
