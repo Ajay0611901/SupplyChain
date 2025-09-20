@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/popover';
 import { Icons } from '../icons';
 import { SidebarTrigger, useSidebar } from '../ui/sidebar';
+import { cn } from '@/lib/utils';
 
 const notifications = [
   {
@@ -54,10 +55,25 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-lg sm:px-6">
-      <div className="flex items-center gap-2 sm:hidden">
+      <div className="flex items-center gap-2">
+         <SidebarTrigger className="sm:hidden" />
+          <Link
+            href="/"
+            className={cn(
+                "group flex h-10 shrink-0 items-center justify-center gap-2 text-lg font-semibold md:text-base",
+                "transition-all duration-300 ease-in-out",
+                state === 'expanded' && "sm:-translate-x-10 sm:opacity-0"
+            )}
+            >
+            <Icons.logo className="h-6 w-auto text-foreground" />
+            <span className="sr-only">SupplyChain AI</span>
+          </Link>
+      </div>
+
+       <div className="hidden items-center gap-2 sm:flex">
         <Sheet>
           <SheetTrigger asChild>
-            <SidebarTrigger variant="ghost" size="icon" />
+            <SidebarTrigger variant="ghost" size="icon" className="hidden" />
           </SheetTrigger>
           <SheetContent side="left" className="sm:max-w-xs">
             <nav className="grid gap-6 text-lg font-medium">

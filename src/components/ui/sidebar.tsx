@@ -223,9 +223,8 @@ const Sidebar = React.forwardRef<
         <div
           className={cn(
             "fixed inset-y-0 z-20 flex h-svh flex-col",
-            "duration-200 transition-[width] ease-linear",
+            "duration-300 transition-[width] ease-in-out",
             "w-[--sidebar-width-icon] data-[state=expanded]:w-[--sidebar-width]",
-            "hover:w-[--sidebar-width]",
             side === "left" ? "left-0" : "right-0",
             variant === "floating" || variant === "inset"
               ? "p-2"
@@ -243,8 +242,7 @@ const Sidebar = React.forwardRef<
           className={cn(
             "hidden md:block",
             "w-[--sidebar-width-icon] data-[state=expanded]:w-[--sidebar-width]",
-            "group-hover:w-[--sidebar-width]",
-            "duration-200 transition-[width] ease-linear"
+            "duration-300 transition-[width] ease-in-out"
           )}
         />
       </div>
@@ -316,8 +314,9 @@ const SidebarInset = React.forwardRef<
     <main
       ref={ref}
       className={cn(
-        "relative flex min-h-svh flex-1 flex-col bg-background",
-        "peer-data-[variant=inset]:min-h-[calc(100svh-theme(spacing.4))] md:peer-data-[variant=inset]:m-2 md:peer-data-[state=collapsed]:peer-data-[variant=inset]:ml-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow",
+        "relative flex min-h-svh flex-1 flex-col bg-background transition-[margin] duration-300 ease-in-out",
+        "md:peer-data-[state=collapsed]:ml-[--sidebar-width-icon]",
+        "md:peer-data-[state=expanded]:ml-[--sidebar-width]",
         className
       )}
       {...props}
@@ -398,7 +397,7 @@ const SidebarContent = React.forwardRef<
       ref={ref}
       data-sidebar="content"
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:group-hover:overflow-y-auto",
+        "flex min-h-0 flex-1 flex-col gap-2 overflow-auto",
         className
       )}
       {...props}
@@ -435,7 +434,6 @@ const SidebarGroupLabel = React.forwardRef<
       className={cn(
         "duration-200 flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-[margin,opa] ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
-        "group-data-[collapsible=icon]:group-hover:mt-0 group-data-[collapsible=icon]:group-hover:opacity-100",
         className
       )}
       {...props}
@@ -459,7 +457,6 @@ const SidebarGroupAction = React.forwardRef<
         // Increases the hit area of the button on mobile.
         "after:absolute after:-inset-2 after:md:hidden",
         "group-data-[collapsible=icon]:hidden",
-        "group-data-[collapsible=icon]:group-hover:flex",
         className
       )}
       {...props}
@@ -609,7 +606,6 @@ const SidebarMenuAction = React.forwardRef<
         "peer-data-[size=default]/menu-button:top-1.5",
         "peer-data-[size=lg]/menu-button:top-2.5",
         "group-data-[collapsible=icon]:hidden",
-        "group-data-[collapsible=icon]:group-hover:flex",
         showOnHover &&
           "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0",
         className
@@ -634,7 +630,6 @@ const SidebarMenuBadge = React.forwardRef<
       "peer-data-[size=default]/menu-button:top-1.5",
       "peer-data-[size=lg]/menu-button:top-2.5",
       "group-data-[collapsible=icon]:hidden",
-      "group-data-[collapsible=icon]:group-hover:flex",
       className
     )}
     {...props}
@@ -690,7 +685,6 @@ const SidebarMenuSub = React.forwardRef<
     className={cn(
       "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5",
       "group-data-[collapsible=icon]:hidden",
-      "group-data-[collapsible=icon]:group-hover:flex",
       className
     )}
     {...props}
@@ -726,7 +720,6 @@ const SidebarMenuSubButton = React.forwardRef<
         size === "sm" && "text-xs",
         size === "md" && "text-sm",
         "group-data-[collapsible=icon]:hidden",
-        "group-data-[collapsible=icon]:group-hover:flex",
         className
       )}
       {...props}
