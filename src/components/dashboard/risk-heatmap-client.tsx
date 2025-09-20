@@ -21,34 +21,30 @@ const riskColors: { [key: string]: string } = {
 }
 
 export function RiskHeatmapClient({ alerts }: RiskHeatmapClientProps) {
-  const locations = [
-    'Asia', 'Mexico', 'North America', 'Europe', 
-    'South America', 'Africa', 'Australia', 'Middle East'
-  ];
-
-  const locationRisks: { [key: string]: string } = {};
-
-  alerts.forEach(alert => {
-    for (const location of locations) {
-      if (alert.location.includes(location) || alert.affectedComponent.includes(location)) {
-        if (!locationRisks[location] || alert.riskLevel === 'High') {
-            locationRisks[location] = alert.riskLevel;
-        } else if (locationRisks[location] !== 'High' && alert.riskLevel === 'Medium') {
-            locationRisks[location] = 'Medium'
+    const locationRisks: { [key: string]: 'High' | 'Medium' | 'Low' } = alerts.reduce((acc, alert) => {
+        const location = alert.location;
+        const currentRisk = acc[location];
+        if (!currentRisk) {
+            acc[location] = alert.riskLevel;
+        } else if (alert.riskLevel === 'High') {
+            acc[location] = 'High';
+        } else if (alert.riskLevel === 'Medium' && currentRisk !== 'High') {
+            acc[location] = 'Medium';
         }
-      }
-    }
-  });
+        return acc;
+    }, {} as { [key: string]: 'High' | 'Medium' | 'Low' });
+
+    const locations = Object.keys(locationRisks);
 
 
   return (
     <Card className="flex-1 flex flex-col">
       <CardHeader>
         <CardTitle>Global Risk Heatmap</CardTitle>
-        <CardDescription>AI-assessed risk by region.</CardDescription>
+        <CardDescription>AI-assessed risk by affected location.</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 grid place-content-center">
-        <div className="grid grid-cols-4 gap-2 text-center text-xs">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-center text-xs">
           {locations.map(loc => {
             const riskLevel = locationRisks[loc] || 'Low';
             return (
@@ -58,6 +54,7 @@ export function RiskHeatmapClient({ alerts }: RiskHeatmapClientProps) {
                   'p-2 rounded-md text-white font-semibold text-shadow-sm',
                    riskColors[riskLevel] || 'bg-muted-foreground/30'
                 )}
+                title={`${loc} - ${riskLevel} Risk`}
               >
                 {loc}
               </div>
