@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -25,8 +25,12 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { FileText, Rocket } from 'lucide-react';
+import { FileText, Rocket, LoaderCircle, Check, Fingerprint } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
+import {
+  logContractToBlockchain,
+  type LogContractToBlockchainOutput,
+} from '@/ai/supply-chain-ai/log-contract-to-blockchain';
 
 const formSchema = z.object({
   supplierName: z.string(),
@@ -40,6 +44,8 @@ const formSchema = z.object({
 
 function SmartContractForm() {
   const searchParams = useSearchParams();
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<LogContractToBlockchainOutput | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,10 +60,23 @@ function SmartContractForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log('Deploying smart contract with values:', values);
-    // Here you would integrate with a blockchain service (e.g., Hyperledger, Ethereum)
-    alert('Simulating smart contract deployment... Check the console for details.');
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setLoading(true);
+    setResult(null);
+    try {
+      const response = await logContractToBlockchain(values);
+      setResult(response);
+    } catch (error) {
+        console.error('Blockchain verification failed:', error);
+        const errorResult: LogContractToBlockchainOutput = {
+            status: 'error',
+            transactionHash: '',
+            verifiedAt: '',
+            message: error instanceof Error ? error.message : 'An unknown error occurred.',
+        };
+        setResult(errorResult);
+    }
+    setLoading(false);
   }
 
   const totalValue = form.watch('quantity') * form.watch('pricePerUnit');
@@ -187,10 +206,37 @@ function SmartContractForm() {
                 </Card>
               </div>
 
-              <Button type="submit">
-                <Rocket className="mr-2 h-4 w-4" />
-                Deploy Smart Contract
-              </Button>
+                {result?.status === 'success' ? (
+                <div className="w-full p-3 bg-green-500/10 border border-green-500/20 rounded-lg">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Check className="h-4 w-4 text-green-600" />
+                    <p className="font-semibold text-green-700 dark:text-green-400">
+                      Contract Verified on Ledger
+                    </p>
+                  </div>
+                  <p className="text-xs text-muted-foreground break-all">
+                    Hash: {result.transactionHash}
+                  </p>
+                   <p className="text-xs text-muted-foreground mt-1">
+                    Verified at: {format(parseISO(result.verifiedAt), "MMM d, yyyy HH:mm:ss")}
+                  </p>
+                </div>
+              ) : (
+                <Button type="submit" disabled={loading}>
+                    {loading ? (
+                    <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                    ) : (
+                    <Rocket className="mr-2 h-4 w-4" />
+                    )}
+                    {loading ? 'Deploying...' : 'Deploy Smart Contract'}
+                </Button>
+              )}
+
+              {result?.status === 'error' && (
+                <div className="mt-2 text-sm text-destructive">
+                    Deployment Failed: {result.message}
+                </div>
+              )}
             </form>
           </Form>
         </CardContent>
