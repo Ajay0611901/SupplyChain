@@ -68,7 +68,7 @@ export function RiskHeatmapClient({ alerts }: RiskHeatmapClientProps) {
                 title={`${loc} - ${riskLevel} Risk`}
               >
                 <span>{loc}</span>
-                {riskInfo.component && <span className="font-normal opacity-80 text-white/90">({riskInfo.component})</span>}
+                {riskInfo.component && <span className="font-normal opacity-80 text-blue-200">({riskInfo.component})</span>}
               </div>
             )
           })}
