@@ -175,7 +175,7 @@ const Sidebar = React.forwardRef<
     },
     ref
   ) => {
-    const { isMobile, state, openMobile, setOpenMobile, setOpen } = useSidebar()
+    const { isMobile, state, setOpen, openMobile, setOpenMobile } = useSidebar()
 
     if (collapsible === "none") {
       return (
