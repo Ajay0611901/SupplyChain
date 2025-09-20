@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -50,6 +51,7 @@ export default function AlternateSuppliersPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] =
     useState<AlternateSupplierSuggestionsOutput | null>(null);
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -75,6 +77,17 @@ export default function AlternateSuppliersPage() {
       console.error('Error getting suggestions:', error);
     }
     setLoading(false);
+  }
+
+  function handleSupplierClick(supplier: AlternateSupplierSuggestionsOutput['suggestions'][0]) {
+    const query = new URLSearchParams({
+      supplierName: supplier.supplierName,
+      partName: form.getValues('partName'),
+      quantity: form.getValues('quantityNeeded').toString(),
+      pricePerUnit: supplier.pricePerUnit.toString(),
+      estimatedDelivery: supplier.estimatedDeliveryDate,
+    });
+    router.push(`/smart-contracts?${query.toString()}`);
   }
 
   return (
@@ -197,7 +210,7 @@ export default function AlternateSuppliersPage() {
           <CardHeader>
             <CardTitle>AI-Powered Supplier Suggestions</CardTitle>
             <CardDescription>
-              Based on your requirements, here are some potential alternatives.
+              Based on your requirements, here are some potential alternatives. Click a supplier to draft a smart contract.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -212,7 +225,7 @@ export default function AlternateSuppliersPage() {
               </TableHeader>
               <TableBody>
                 {result.suggestions.map((s, i) => (
-                  <TableRow key={i}>
+                  <TableRow key={i} onClick={() => handleSupplierClick(s)} className="cursor-pointer">
                     <TableCell>
                       <div className="font-medium">{s.supplierName}</div>
                       <div className="text-xs text-muted-foreground">{s.notes}</div>

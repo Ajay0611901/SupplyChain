@@ -19,6 +19,7 @@ import {
   Users,
   Settings,
   CircleHelp,
+  FileText,
 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { cn } from '@/lib/utils';
@@ -44,6 +45,11 @@ const menuItems = [
     href: '/alternate-suppliers',
     icon: Users,
     label: 'Suppliers',
+  },
+  {
+    href: '/smart-contracts',
+    icon: FileText,
+    label: 'Contracts',
   },
 ];
 

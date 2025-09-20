@@ -8,6 +8,7 @@ import {
   BrainCircuit,
   Truck,
   LayoutDashboard,
+  FileText,
 } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
@@ -93,6 +94,13 @@ export function SiteHeader() {
               >
                 <Users className="h-5 w-5" />
                 Suppliers
+              </Link>
+               <Link
+                href="/smart-contracts"
+                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+              >
+                <FileText className="h-5 w-5" />
+                Contracts
               </Link>
             </nav>
           </SheetContent>
