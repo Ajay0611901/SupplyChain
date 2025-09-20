@@ -48,7 +48,7 @@ export function RiskVisualizationClient({
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-40 w-full">
-          <BarChart accessibilityLayer data={chartData} margin={{ top: 0, right: 0, left: -20, bottom: -10 }}>
+          <BarChart accessibilityLayer data={chartData} margin={{ top: 5, right: 5, left: -20, bottom: 5 }}>
             <CartesianGrid vertical={false} />
             <XAxis
               dataKey="location"
