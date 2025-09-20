@@ -75,7 +75,12 @@ const SidebarProvider = React.forwardRef<
       setHasMounted(true);
     }, []);
 
-    const [_open, _setOpen] = React.useState(defaultOpen)
+    const [_open, _setOpen] = React.useState(() => {
+        if (typeof window === 'undefined') return defaultOpen;
+        const cookie = document.cookie.split('; ').find(row => row.startsWith(`${SIDEBAR_COOKIE_NAME}=`));
+        return cookie ? cookie.split('=')[1] === 'true' : defaultOpen;
+    });
+
     const open = openProp ?? _open
     const setOpen = React.useCallback(
       (value: boolean | ((value: boolean) => boolean)) => {
@@ -174,6 +179,7 @@ const Sidebar = React.forwardRef<
     ref
   ) => {
     const { isMobile, state, setOpen, openMobile, setOpenMobile } = useSidebar()
+     const [isHovered, setIsHovered] = React.useState(false);
 
     if (collapsible === "none") {
       return (
@@ -210,6 +216,8 @@ const Sidebar = React.forwardRef<
       )
     }
 
+    const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
+
     return (
       <div
         ref={ref}
@@ -218,13 +226,16 @@ const Sidebar = React.forwardRef<
         data-collapsible={collapsible}
         data-variant={variant}
         data-side={side}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         {...props}
       >
         <div
           className={cn(
             "fixed inset-y-0 z-20 flex h-svh flex-col",
             "duration-300 transition-[width] ease-in-out",
-            "w-[--sidebar-width-icon] data-[state=expanded]:w-[--sidebar-width]",
+            "w-[--sidebar-width-icon]",
+            (state === 'expanded' || isHovered) && "w-[--sidebar-width]",
             side === "left" ? "left-0" : "right-0",
             variant === "floating" || variant === "inset"
               ? "p-2"
@@ -241,7 +252,8 @@ const Sidebar = React.forwardRef<
         <div
           className={cn(
             "hidden md:block",
-            "w-[--sidebar-width-icon] data-[state=expanded]:w-[--sidebar-width]",
+            "w-[--sidebar-width-icon]",
+            (state === 'expanded' || isHovered) && "w-[--sidebar-width]",
             "duration-300 transition-[width] ease-in-out"
           )}
         />
@@ -311,13 +323,17 @@ const SidebarInset = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"main">
 >(({ className, ...props }, ref) => {
+  const { state } = useSidebar();
+  const [isHovered, setIsHovered] = React.useState(false);
+  const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
+
   return (
     <main
       ref={ref}
       className={cn(
         "relative flex min-h-svh flex-1 flex-col bg-background transition-[margin-left] duration-300 ease-in-out",
         "md:ml-[--sidebar-width-icon]",
-        "peer-data-[state=expanded]:md:ml-[--sidebar-width]",
+        effectiveState === 'expanded' && "md:ml-[--sidebar-width]",
         className
       )}
       {...props}
@@ -427,6 +443,9 @@ const SidebarGroupLabel = React.forwardRef<
   React.ComponentProps<"div"> & { asChild?: boolean }
 >(({ className, asChild = false, ...props }, ref) => {
   const Comp = asChild ? Slot : "div"
+  const { state } = useSidebar();
+  const [isHovered, setIsHovered] = React.useState(false);
+  const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
 
   return (
     <Comp
@@ -434,7 +453,7 @@ const SidebarGroupLabel = React.forwardRef<
       data-sidebar="group-label"
       className={cn(
         "duration-200 flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-opacity ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
-        "group-data-[state=collapsed]:group-hover:opacity-100 md:group-data-[state=collapsed]:opacity-0",
+        effectiveState === 'collapsed' && "opacity-0 group-hover/sidebar-wrapper:opacity-100",
         className
       )}
       {...props}
@@ -448,6 +467,9 @@ const SidebarGroupAction = React.forwardRef<
   React.ComponentProps<"button"> & { asChild?: boolean }
 >(({ className, asChild = false, ...props }, ref) => {
   const Comp = asChild ? Slot : "button"
+  const { state } = useSidebar();
+  const [isHovered, setIsHovered] = React.useState(false);
+  const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
 
   return (
     <Comp
@@ -457,7 +479,7 @@ const SidebarGroupAction = React.forwardRef<
         "absolute right-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
         "after:absolute after:-inset-2 after:md:hidden",
-        "group-data-[state=collapsed]:group-hover:opacity-100 md:group-data-[state=collapsed]:opacity-0",
+        effectiveState === 'collapsed' && "opacity-0 group-hover/sidebar-wrapper:opacity-100",
         className
       )}
       {...props}
@@ -506,7 +528,7 @@ const SidebarMenuItem = React.forwardRef<
 SidebarMenuItem.displayName = "SidebarMenuItem"
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded-md p-2 text-left text-sm outline-none ring-sidebar-ring transition-all hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[state=collapsed]:w-10 group-data-[state=collapsed]:justify-center group-data-[state=collapsed]:gap-0 group-data-[state=collapsed]:p-2 [&>span:last-child]:truncate group-data-[state=collapsed]:[&>span:last-child]:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+  "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded-md p-2 text-left text-sm outline-none ring-sidebar-ring transition-all hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground",
   {
     variants: {
       variant: {
@@ -517,7 +539,7 @@ const sidebarMenuButtonVariants = cva(
       size: {
         default: "h-10 text-sm",
         sm: "h-9 text-xs",
-        lg: "h-12 text-sm group-data-[state=collapsed]:p-0",
+        lg: "h-12 text-sm",
       },
     },
     defaultVariants: {
@@ -549,6 +571,8 @@ const SidebarMenuButton = React.forwardRef<
   ) => {
     const Comp = asChild ? Slot : "button"
     const { isMobile, state } = useSidebar()
+    const [isHovered, setIsHovered] = React.useState(false);
+    const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
 
     const button = (
       <Comp
@@ -556,7 +580,14 @@ const SidebarMenuButton = React.forwardRef<
         data-sidebar="menu-button"
         data-size={size}
         data-active={isActive}
-        className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
+        className={cn(
+            sidebarMenuButtonVariants({ variant, size }),
+            effectiveState === 'collapsed' && 'w-10 justify-center gap-0 p-2',
+            '[&>span:last-child]:truncate',
+            effectiveState === 'collapsed' && '[&>span:last-child]:hidden',
+            '[&>svg]:size-4 [&>svg]:shrink-0',
+            className
+        )}
         {...props}
       />
     )
@@ -577,7 +608,7 @@ const SidebarMenuButton = React.forwardRef<
         <TooltipContent
           side="right"
           align="center"
-          hidden={state !== "collapsed" && !isMobile}
+          hidden={effectiveState !== "collapsed" && !isMobile}
           {...tooltip}
         />
       </Tooltip>
@@ -594,6 +625,10 @@ const SidebarMenuAction = React.forwardRef<
   }
 >(({ className, asChild = false, showOnHover = false, ...props }, ref) => {
   const Comp = asChild ? Slot : "button"
+  const { state } = useSidebar();
+  const [isHovered, setIsHovered] = React.useState(false);
+  const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
+
 
   return (
     <Comp
@@ -606,7 +641,7 @@ const SidebarMenuAction = React.forwardRef<
         "peer-data-[size=sm]/menu-button:top-1",
         "peer-data-[size=default]/menu-button:top-2",
         "peer-data-[size=lg]/menu-button:top-2.5",
-        "group-data-[state=collapsed]:group-hover:opacity-100 md:group-data-[state=collapsed]:opacity-0",
+        effectiveState === 'collapsed' && 'opacity-0 group-hover/sidebar-wrapper:opacity-100',
         showOnHover &&
           "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0",
         className
@@ -620,7 +655,12 @@ SidebarMenuAction.displayName = "SidebarMenuAction"
 const SidebarMenuBadge = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div">
->(({ className, ...props }, ref) => (
+>(({ className, ...props }, ref) => {
+    const { state } = useSidebar();
+  const [isHovered, setIsHovered] = React.useState(false);
+  const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
+
+    return(
   <div
     ref={ref}
     data-sidebar="menu-badge"
@@ -630,12 +670,12 @@ const SidebarMenuBadge = React.forwardRef<
       "peer-data-[size=sm]/menu-button:top-1",
       "peer-data-[size=default]/menu-button:top-1.5",
       "peer-data-[size=lg]/menu-button:top-2.5",
-      "group-data-[state=collapsed]:group-hover:opacity-100 md:group-data-[state=collapsed]:opacity-0",
+      effectiveState === 'collapsed' && 'opacity-0 group-hover/sidebar-wrapper:opacity-100',
       className
     )}
     {...props}
   />
-))
+)})
 SidebarMenuBadge.displayName = "SidebarMenuBadge"
 
 const SidebarMenuSkeleton = React.forwardRef<
@@ -679,18 +719,23 @@ SidebarMenuSkeleton.displayName = "SidebarMenuSkeleton"
 const SidebarMenuSub = React.forwardRef<
   HTMLUListElement,
   React.ComponentProps<"ul">
->(({ className, ...props }, ref) => (
+>(({ className, ...props }, ref) => {
+  const { state } = useSidebar();
+  const [isHovered, setIsHovered] = React.useState(false);
+  const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
+
+  return (
   <ul
     ref={ref}
     data-sidebar="menu-sub"
     className={cn(
       "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5",
-      "group-data-[state=collapsed]:group-hover:flex md:group-data-[state=collapsed]:hidden",
+      effectiveState === 'collapsed' && "hidden group-hover/sidebar-wrapper:flex",
       className
     )}
     {...props}
   />
-))
+)})
 SidebarMenuSub.displayName = "SidebarMenuSub"
 
 const SidebarMenuSubItem = React.forwardRef<
@@ -708,6 +753,9 @@ const SidebarMenuSubButton = React.forwardRef<
   }
 >(({ asChild = false, size = "md", isActive, className, ...props }, ref) => {
   const Comp = asChild ? Slot : "a"
+  const { state } = useSidebar();
+  const [isHovered, setIsHovered] = React.useState(false);
+  const effectiveState = state === 'expanded' || isHovered ? 'expanded' : 'collapsed';
 
   return (
     <Comp
@@ -720,7 +768,7 @@ const SidebarMenuSubButton = React.forwardRef<
         "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
         size === "sm" && "text-xs",
         size === "md" && "text-sm",
-        "group-data-[state=collapsed]:group-hover:flex md:group-data-[state=collapsed]:hidden",
+        effectiveState === 'collapsed' && "hidden group-hover/sidebar-wrapper:flex",
         className
       )}
       {...props}
