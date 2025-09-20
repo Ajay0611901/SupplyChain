@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { VariantProps, cva } from 'class-variance-authority';
-import { ChevronsRightLeft, ChevronsLeftRight } from 'lucide-react';
+import { ChevronsRightLeft } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -13,9 +13,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-
-const SIDEBAR_COOKIE_NAME = 'sidebar_state';
-const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 
 type SidebarContext = {
   open: boolean;
@@ -48,7 +45,6 @@ const SidebarProvider = React.forwardRef<
       open: openProp,
       onOpenChange: setOpenProp,
       className,
-      style,
       children,
       ...props
     },
@@ -73,20 +69,6 @@ const SidebarProvider = React.forwardRef<
     const toggleSidebar = React.useCallback(() => {
       setOpen((open) => !open);
     }, [setOpen]);
-
-    React.useEffect(() => {
-      if (typeof window === 'undefined') return;
-      const cookie = document.cookie
-        .split('; ')
-        .find((row) => row.startsWith(`${SIDEBAR_COOKIE_NAME}=`));
-      
-      const cookieValue = cookie ? cookie.split('=')[1] === 'true' : defaultOpen;
-      setOpen(cookieValue);
-    }, [defaultOpen, setOpen]);
-    
-    React.useEffect(() => {
-      document.cookie = `${SIDEBAR_COOKIE_NAME}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
-    }, [open]);
 
     React.useEffect(() => {
       const handleKeyDown = (event: KeyboardEvent) => {
@@ -134,25 +116,34 @@ const SidebarTrigger = React.forwardRef<
   React.ElementRef<typeof Button>,
   React.ComponentProps<typeof Button>
 >(({ className, onClick, ...props }, ref) => {
-  const { toggleSidebar, open } = useSidebar();
-  const Icon = open ? ChevronsLeftRight : ChevronsRightLeft;
+  const { toggleSidebar } = useSidebar();
 
   return (
-    <Button
-      ref={ref}
-      data-sidebar="trigger"
-      variant="ghost"
-      size="icon"
-      className={cn('h-7 w-7 text-sidebar-foreground', className)}
-      onClick={(event) => {
-        onClick?.(event);
-        toggleSidebar();
-      }}
-      {...props}
-    >
-      <Icon />
-      <span className="sr-only">Toggle Sidebar</span>
-    </Button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          ref={ref}
+          data-sidebar="trigger"
+          variant="ghost"
+          size="icon"
+          className={cn('h-8 w-8 text-sidebar-foreground', className)}
+          onClick={(event) => {
+            onClick?.(event);
+            toggleSidebar();
+          }}
+          {...props}
+        >
+          <ChevronsRightLeft />
+          <span className="sr-only">Toggle Sidebar</span>
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="right" align="center">
+        Toggle Sidebar
+        <kbd className="ml-2 rounded bg-muted px-1.5 py-0.5 text-xs font-normal">
+          ⌘B
+        </kbd>
+      </TooltipContent>
+    </Tooltip>
   );
 });
 SidebarTrigger.displayName = 'SidebarTrigger';

@@ -2,10 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  useSidebar,
-  SidebarTrigger
-} from '@/components/ui/sidebar';
+import React, { useState } from 'react';
 import {
   Home,
   BrainCircuit,
@@ -58,8 +55,7 @@ const topMenuItems = [
 ];
 
 
-const MenuItem = ({ icon: Icon, text, href, isActive }) => {
-  const { open } = useSidebar();
+const MenuItem = ({ icon: Icon, text, href, isActive, open }) => {
   return (
     <Link href={href} className={cn(
         "flex items-center p-3 rounded-lg hover:bg-sidebar-accent",
@@ -82,7 +78,7 @@ const MenuItem = ({ icon: Icon, text, href, isActive }) => {
 
 
 export function SiteSidebar() {
-  const { open } = useSidebar();
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
   return (
@@ -91,15 +87,16 @@ export function SiteSidebar() {
         "hidden sm:flex relative bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out flex-col h-screen",
         open ? 'w-64' : 'w-20'
       )}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
     >
       <div className="flex flex-col justify-between flex-1 px-2">
         
         <div>
-          <div className="p-4 h-14 flex items-center justify-between">
+          <div className="p-4 h-14 flex items-center justify-center">
             <Link href="/" className={cn("transition-all", open ? "opacity-100" : "opacity-0 w-0")}>
               <Icons.logo />
             </Link>
-             <SidebarTrigger />
           </div>
           <nav className="mt-4 space-y-1">
             {topMenuItems.map((item) => (
@@ -109,6 +106,7 @@ export function SiteSidebar() {
                     text={item.label}
                     href={item.href}
                     isActive={pathname === item.href}
+                    open={open}
                 />
             ))}
           </nav>
@@ -119,7 +117,7 @@ export function SiteSidebar() {
             <DropdownMenuTrigger asChild>
                <Button variant="ghost" className="w-full justify-start h-auto flex items-center gap-3 p-3 rounded-none">
                 <Avatar className="h-9 w-9">
-                  <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026024d" data-ai-hint="person face" />
+                  <AvatarImage src="https://picsum.photos/seed/1/40/40" data-ai-hint="person face" />
                   <AvatarFallback>AD</AvatarFallback>
                 </Avatar>
                 <div className={cn(

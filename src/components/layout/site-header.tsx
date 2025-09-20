@@ -27,7 +27,6 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Icons } from '../icons';
-import { cn } from '@/lib/utils';
 
 const notifications = [
   {
