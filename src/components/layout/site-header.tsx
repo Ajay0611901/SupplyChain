@@ -3,19 +3,13 @@
 import Link from 'next/link';
 import {
   Bell,
-  Home,
-  Package2,
   Search,
   Users,
   BrainCircuit,
   Truck,
   LayoutDashboard,
 } from 'lucide-react';
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -31,17 +25,19 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Icons } from '../icons';
-import { SidebarTrigger } from '../ui/sidebar';
+import { SidebarTrigger, useSidebar } from '../ui/sidebar';
 
 const notifications = [
   {
     title: 'Cyclone Alert: Chennai Port',
-    description: 'Shipments may be delayed by up to 5 days. Consider rerouting.',
+    description:
+      'Shipments may be delayed by up to 5 days. Consider rerouting.',
     time: '15m ago',
   },
   {
     title: 'Supplier Update: Chip shortage',
-    description: 'Taiwan supplier reports production slowdown. Alternate sources suggested.',
+    description:
+      'Taiwan supplier reports production slowdown. Alternate sources suggested.',
     time: '2h ago',
   },
   {
@@ -52,52 +48,61 @@ const notifications = [
 ];
 
 export function SiteHeader() {
+  const { state } = useSidebar();
+
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
-      <Sheet>
-        <SheetTrigger asChild>
-          <SidebarTrigger className="sm:hidden" variant="outline" size="icon" />
-        </SheetTrigger>
-        <SheetContent side="left" className="sm:max-w-xs">
-          <nav className="grid gap-6 text-lg font-medium">
-            <Link
-              href="/"
-              className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
-            >
-              <Icons.logo className="h-5 w-5 transition-all group-hover:scale-110" />
-              <span className="sr-only">SupplyChain AI</span>
-            </Link>
-            <Link
-              href="/"
-              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-            >
-              <LayoutDashboard className="h-5 w-5" />
-              Dashboard
-            </Link>
-            <Link
-              href="/scenario-simulation"
-              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-            >
-              <BrainCircuit className="h-5 w-5" />
-              Simulation
-            </Link>
-            <Link
-              href="/shipment-tracking"
-              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-            >
-              <Truck className="h-5 w-5" />
-              Tracking
-            </Link>
-            <Link
-              href="/alternate-suppliers"
-              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-            >
-              <Users className="h-5 w-5" />
-              Suppliers
-            </Link>
-          </nav>
-        </SheetContent>
-      </Sheet>
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-lg sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 sm:backdrop-blur-none">
+      <div className="flex items-center gap-2">
+        <Sheet>
+          <SheetTrigger asChild>
+            <SidebarTrigger className="sm:hidden" variant="outline" size="icon" />
+          </SheetTrigger>
+          <SheetContent side="left" className="sm:max-w-xs">
+            <nav className="grid gap-6 text-lg font-medium">
+              <Link
+                href="/"
+                className="group flex h-10 shrink-0 items-center justify-center gap-2 text-lg font-semibold md:text-base"
+              >
+                <Icons.logo className="h-6 w-auto text-foreground" />
+                <span className="sr-only">SupplyChain AI</span>
+              </Link>
+              <Link
+                href="/"
+                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+              >
+                <LayoutDashboard className="h-5 w-5" />
+                Dashboard
+              </Link>
+              <Link
+                href="/scenario-simulation"
+                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+              >
+                <BrainCircuit className="h-5 w-5" />
+                Simulation
+              </Link>
+              <Link
+                href="/shipment-tracking"
+                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+              >
+                <Truck className="h-5 w-5" />
+                Tracking
+              </Link>
+              <Link
+                href="/alternate-suppliers"
+                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+              >
+                <Users className="h-5 w-5" />
+                Suppliers
+              </Link>
+            </nav>
+          </SheetContent>
+        </Sheet>
+        {state === 'collapsed' && (
+           <Link href="/" className="hidden sm:block">
+            <Icons.logo className="h-6 w-auto text-sidebar-foreground" />
+          </Link>
+        )}
+      </div>
 
       <div className="relative ml-auto flex-1 md:grow-0">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -134,7 +139,7 @@ export function SiteHeader() {
                     className="flex items-start gap-3 rounded-lg p-2 -m-2 hover:bg-muted"
                   >
                     <div className="bg-primary/10 p-2 rounded-full">
-                        <Bell className="h-4 w-4 text-primary" />
+                      <Bell className="h-4 w-4 text-primary" />
                     </div>
                     <div className="grid gap-1">
                       <p className="text-xs font-medium leading-none">
@@ -143,7 +148,9 @@ export function SiteHeader() {
                       <p className="text-xs text-muted-foreground">
                         {notification.description}
                       </p>
-                       <p className="text-xs text-muted-foreground/70">{notification.time}</p>
+                      <p className="text-xs text-muted-foreground/70">
+                        {notification.time}
+                      </p>
                     </div>
                   </div>
                 ))}
