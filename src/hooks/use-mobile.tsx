@@ -10,12 +10,15 @@ export function useIsMobile() {
 
   React.useEffect(() => {
     setHasMounted(true);
-    const checkDevice = () => {
+    function checkDevice() {
       setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
     }
-    checkDevice()
-    window.addEventListener("resize", checkDevice)
-    return () => window.removeEventListener("resize", checkDevice)
+    
+    if (typeof window !== 'undefined') {
+        checkDevice()
+        window.addEventListener("resize", checkDevice)
+        return () => window.removeEventListener("resize", checkDevice)
+    }
   }, [])
 
   return hasMounted ? isMobile : false;
