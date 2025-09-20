@@ -40,6 +40,7 @@ import {
   Lightbulb,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ScrollArea } from '../ui/scroll-area';
 
 type RiskAlertsClientProps = {
   alerts: RiskAlert[];
@@ -171,7 +172,7 @@ export function RiskAlertsClient({
           <DialogHeader>
             {selectedAlert && (
               <>
-                <DialogTitle className="flex items-center gap-2 text-xl">
+                <DialogTitle className="flex items-center gap-2 text-xl pr-6">
                   <span
                     className={cn(
                       'p-1.5 rounded-full',
@@ -206,67 +207,73 @@ export function RiskAlertsClient({
               </>
             )}
           </DialogHeader>
-          <div className="py-4 space-y-6">
-            {loading && (
-              <div className="flex flex-col items-center gap-2 text-muted-foreground py-10">
-                <LoaderCircle className="h-10 w-10 animate-spin text-primary" />
-                <p className="font-semibold">Generating AI Analysis...</p>
-                <p className="text-sm text-center">
-                  Analyzing root causes and searching for alternate suppliers.
-                </p>
-              </div>
-            )}
-            {drilldownResult && (
-              <div className="space-y-6 animate-in fade-in-50 duration-500">
-                <div className="space-y-2">
-                  <h3 className="font-semibold flex items-center gap-2">
-                    <Lightbulb className="h-5 w-5 text-accent" />
-                    Causal Analysis
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {drilldownResult.causalAnalysis}
+          <ScrollArea className="max-h-[60vh] pr-4">
+            <div className="py-4 space-y-6">
+              {loading && (
+                <div className="flex flex-col items-center gap-2 text-muted-foreground py-10">
+                  <LoaderCircle
+                    className="h-10 w-10 animate-spin text-primary"
+                  />
+                  <p className="font-semibold">Generating AI Analysis...</p>
+                  <p className="text-sm text-center">
+                    Analyzing root causes and searching for alternate suppliers.
                   </p>
                 </div>
-                <div className="space-y-4">
-                  <h3 className="font-semibold flex items-center gap-2">
-                    <Users className="h-5 w-5 text-primary" />
-                    Alternate Supplier Suggestions
-                  </h3>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Supplier</TableHead>
-                        <TableHead>Location</TableHead>
-                        <TableHead>Reliability</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {drilldownResult.alternateSuppliers.map((s, i) => (
-                        <TableRow key={i}>
-                          <TableCell>
-                            <div className="font-medium">{s.supplierName}</div>
-                            <div className="text-xs text-muted-foreground">
-                              {s.notes}
-                            </div>
-                          </TableCell>
-                          <TableCell>{s.location}</TableCell>
-                          <TableCell>
-                            <div className="flex items-center gap-2">
-                              <Progress
-                                value={s.reliabilityScore * 100}
-                                className="w-20 h-2"
-                              />
-                              <span>{(s.reliabilityScore * 100).toFixed(0)}%</span>
-                            </div>
-                          </TableCell>
+              )}
+              {drilldownResult && (
+                <div className="space-y-6 animate-in fade-in-50 duration-500">
+                  <div className="space-y-2">
+                    <h3 className="font-semibold flex items-center gap-2">
+                      <Lightbulb className="h-5 w-5 text-accent" />
+                      Causal Analysis
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      {drilldownResult.causalAnalysis}
+                    </p>
+                  </div>
+                  <div className="space-y-4">
+                    <h3 className="font-semibold flex items-center gap-2">
+                      <Users className="h-5 w-5 text-primary" />
+                      Alternate Supplier Suggestions
+                    </h3>
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Supplier</TableHead>
+                          <TableHead>Location</TableHead>
+                          <TableHead>Reliability</TableHead>
                         </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+                      </TableHeader>
+                      <TableBody>
+                        {drilldownResult.alternateSuppliers.map((s, i) => (
+                          <TableRow key={i}>
+                            <TableCell>
+                              <div className="font-medium">{s.supplierName}</div>
+                              <div className="text-xs text-muted-foreground">
+                                {s.notes}
+                              </div>
+                            </TableCell>
+                            <TableCell>{s.location}</TableCell>
+                            <TableCell>
+                              <div className="flex items-center gap-2">
+                                <Progress
+                                  value={s.reliabilityScore * 100}
+                                  className="w-20 h-2"
+                                />
+                                <span>
+                                  {(s.reliabilityScore * 100).toFixed(0)}%
+                                </span>
+                              </div>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          </ScrollArea>
         </DialogContent>
       </Dialog>
     </>
