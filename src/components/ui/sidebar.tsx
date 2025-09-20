@@ -177,16 +177,14 @@ const Sidebar = React.forwardRef<
     const [isHovered, setIsHovered] = React.useState(false);
 
     const handleMouseEnter = () => {
-      if (collapsible === 'icon') {
+      if (collapsible === 'icon' && state === 'collapsed') {
         setIsHovered(true);
-        setOpen(true);
       }
     };
 
     const handleMouseLeave = () => {
       if (collapsible === 'icon') {
         setIsHovered(false);
-        setOpen(false);
       }
     };
 
@@ -230,7 +228,7 @@ const Sidebar = React.forwardRef<
       <div
         ref={ref}
         className="group peer hidden md:block text-sidebar-foreground"
-        data-state={state}
+        data-state={isHovered ? 'expanded' : state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
         data-variant={variant}
         data-side={side}
@@ -250,7 +248,8 @@ const Sidebar = React.forwardRef<
         />
         <div
           className={cn(
-            "duration-200 fixed inset-y-0 z-10 hidden h-svh w-[--sidebar-width] transition-[left,right,width] ease-linear md:flex",
+            "duration-200 fixed inset-y-0 z-10 hidden h-svh transition-[left,right,width] ease-linear md:flex",
+            "w-[--sidebar-width]",
             side === "left"
               ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
               : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
@@ -258,7 +257,8 @@ const Sidebar = React.forwardRef<
             variant === "floating" || variant === "inset"
               ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4)_+2px)]"
               : "group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[side=left]:border-r group-data-[side=right]:border-l",
-            className
+            className,
+             isHovered && variant !== 'floating' && 'w-[--sidebar-width] shadow-lg'
           )}
           {...props}
         >

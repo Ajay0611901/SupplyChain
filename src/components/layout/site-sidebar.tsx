@@ -13,7 +13,7 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import {
-  LayoutDashboard,
+  Home,
   BrainCircuit,
   Truck,
   Users,
@@ -28,7 +28,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 const menuItems = [
   {
     href: '/',
-    icon: LayoutDashboard,
+    icon: Home,
     label: 'Dashboard',
   },
   {

@@ -9,6 +9,7 @@ import {
   Truck,
   LayoutDashboard,
   FileText,
+  Home,
 } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
@@ -56,7 +57,7 @@ export function SiteHeader() {
       <div className="flex items-center gap-2 sm:hidden">
         <Sheet>
           <SheetTrigger asChild>
-            <SidebarTrigger variant="outline" size="icon" />
+            <SidebarTrigger variant="ghost" size="icon" />
           </SheetTrigger>
           <SheetContent side="left" className="sm:max-w-xs">
             <nav className="grid gap-6 text-lg font-medium">
@@ -71,7 +72,7 @@ export function SiteHeader() {
                 href="/"
                 className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
               >
-                <LayoutDashboard className="h-5 w-5" />
+                <Home className="h-5 w-5" />
                 Dashboard
               </Link>
               <Link
@@ -106,12 +107,6 @@ export function SiteHeader() {
           </SheetContent>
         </Sheet>
       </div>
-      
-      {state === 'collapsed' && (
-        <Link href="/" className="hidden sm:block mr-4">
-          <Icons.logo className="h-6 w-auto text-foreground" />
-        </Link>
-      )}
 
       <div className="relative ml-auto flex-1 md:grow-0">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
