@@ -21,10 +21,6 @@ import {
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = '16rem';
-const SIDEBAR_WIDTH_MOBILE = '18rem';
-const SIDEBAR_WIDTH_ICON = '3.5rem';
-const SIDEBAR_KEYBOARD_SHORTCUT = 'b';
 
 type SidebarContext = {
   open: boolean;
@@ -104,7 +100,7 @@ const SidebarProvider = React.forwardRef<
     React.useEffect(() => {
       const handleKeyDown = (event: KeyboardEvent) => {
         if (
-          event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
+          event.key === 'b' &&
           (event.metaKey || event.ctrlKey)
         ) {
           event.preventDefault();
@@ -130,13 +126,6 @@ const SidebarProvider = React.forwardRef<
       <SidebarContext.Provider value={contextValue}>
         <TooltipProvider delayDuration={0}>
           <div
-            style={
-              {
-                '--sidebar-width': SIDEBAR_WIDTH,
-                '--sidebar-width-icon': SIDEBAR_WIDTH_ICON,
-                ...style,
-              } as React.CSSProperties
-            }
             className={cn('group/sidebar-wrapper', className)}
             ref={ref}
             {...props}
@@ -149,31 +138,6 @@ const SidebarProvider = React.forwardRef<
   }
 );
 SidebarProvider.displayName = 'SidebarProvider';
-
-const Sidebar = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentProps<'div'>
->(({ className, children, ...props }, ref) => {
-  const { open: isExpanded, setOpen } = useSidebar();
-
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        'relative bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out',
-        isExpanded ? 'w-64' : 'w-20',
-        className
-      )}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-});
-Sidebar.displayName = 'Sidebar';
-
 
 const SidebarTrigger = React.forwardRef<
   React.ElementRef<typeof Button>,
@@ -246,24 +210,6 @@ const SidebarSeparator = React.forwardRef<
   );
 });
 SidebarSeparator.displayName = 'SidebarSeparator';
-
-const SidebarContent = React.forwardRef<
-  HTMLDivElement,
-  React.ComponentProps<'div'>
->(({ className, ...props }, ref) => {
-  return (
-    <div
-      ref={ref}
-      data-sidebar="content"
-      className={cn(
-        'flex min-h-0 flex-1 flex-col gap-2 overflow-auto',
-        className
-      )}
-      {...props}
-    />
-  );
-});
-SidebarContent.displayName = 'SidebarContent';
 
 
 const SidebarMenu = React.forwardRef<
@@ -375,10 +321,6 @@ SidebarMenuButton.displayName = 'SidebarMenuButton';
 
 
 export {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -386,4 +328,6 @@ export {
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
+  SidebarHeader,
+  SidebarFooter,
 };
