@@ -64,7 +64,7 @@ export default async function DashboardPage() {
         <div className="lg:col-span-2">
             <RiskAlertsClient alerts={alerts} supplyChainDescription={supplyChainDescription} />
         </div>
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6">
             <RiskVisualizationClient alerts={alerts} />
             <RiskHeatmapClient alerts={alerts} />
         </div>
