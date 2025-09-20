@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
-import { SiteSidebar } from '@/components/layout/site-sidebar';
-import { SiteHeader } from '@/components/layout/site-header';
 import { Toaster } from "@/components/ui/toaster"
+import { ClientLayout } from '@/components/layout/client-layout';
 
 export const metadata: Metadata = {
   title: 'SupplyChain AI',
@@ -31,15 +29,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
-          <div className="relative flex min-h-screen w-full">
-            <SiteSidebar />
-            <div className="flex flex-1 flex-col">
-              <SiteHeader />
-              <main className="px-8 py-6">{children}</main>
-            </div>
-          </div>
-        </SidebarProvider>
+        <ClientLayout>{children}</ClientLayout>
         <Toaster />
       </body>
     </html>

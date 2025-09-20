@@ -133,10 +133,9 @@ const SidebarProvider = React.forwardRef<
     )
 
     return (
-      <SidebarContext.Provider value={contextValue}>
-        <TooltipProvider delayDuration={0}>
-          <div
-            style={
+      <TooltipProvider delayDuration={0}>
+        <div
+          style={
               {
                 "--sidebar-width": SIDEBAR_WIDTH,
                 "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
@@ -153,8 +152,7 @@ const SidebarProvider = React.forwardRef<
           >
             {children}
           </div>
-        </TooltipProvider>
-      </SidebarContext.Provider>
+      </TooltipProvider>
     )
   }
 )
@@ -231,7 +229,7 @@ const Sidebar = React.forwardRef<
             "fixed inset-y-0 z-20 flex h-svh flex-col",
             "duration-300 transition-[width] ease-in-out",
             "w-[--sidebar-width-icon]",
-            "group-data-[state=expanded]/sidebar-wrapper:w-[--sidebar-width] group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:w-[--sidebar-width]",
+            "group-data-[state=expanded]/sidebar-wrapper:w-[--sidebar-width]",
             side === "left" ? "left-0" : "right-0",
             variant === "floating" || variant === "inset"
               ? "p-2"
@@ -249,7 +247,7 @@ const Sidebar = React.forwardRef<
           className={cn(
             "hidden md:block",
             "w-[--sidebar-width-icon]",
-            "group-data-[state=expanded]/sidebar-wrapper:w-[--sidebar-width] group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:w-[--sidebar-width]",
+            "group-data-[state=expanded]/sidebar-wrapper:w-[--sidebar-width]",
             "duration-300 transition-[width] ease-in-out"
           )}
         />
@@ -327,7 +325,6 @@ const SidebarInset = React.forwardRef<
         "relative flex min-h-svh flex-1 flex-col bg-background transition-[margin-left] duration-300 ease-in-out",
         "md:ml-[--sidebar-width-icon]",
         "group-data-[state=expanded]/sidebar-wrapper:md:ml-[--sidebar-width]",
-        "group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:md:ml-[--sidebar-width]",
         className
       )}
       {...props}
@@ -444,7 +441,7 @@ const SidebarGroupLabel = React.forwardRef<
       data-sidebar="group-label"
       className={cn(
         "duration-200 flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-opacity ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
-        "group-data-[state=collapsed]/sidebar-wrapper:opacity-0 group-hover/sidebar-wrapper:opacity-100",
+        "group-data-[state=collapsed]/sidebar-wrapper:opacity-0",
         className
       )}
       {...props}
@@ -467,7 +464,7 @@ const SidebarGroupAction = React.forwardRef<
         "absolute right-3 top-3.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
         "after:absolute after:-inset-2 after:md:hidden",
-        "group-data-[state=collapsed]/sidebar-wrapper:opacity-0 group-hover/sidebar-wrapper:opacity-100",
+        "group-data-[state=collapsed]/sidebar-wrapper:opacity-0",
         className
       )}
       {...props}
@@ -568,10 +565,9 @@ const SidebarMenuButton = React.forwardRef<
         data-active={isActive}
         className={cn(
           sidebarMenuButtonVariants({ variant, size }),
-          "group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:w-full group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:justify-start",
+          "group-data-[state=collapsed]/sidebar-wrapper:w-full group-data-[state=collapsed]/sidebar-wrapper:justify-start",
           "group-data-[state=collapsed]/sidebar-wrapper:w-10 group-data-[state=collapsed]/sidebar-wrapper:justify-center group-data-[state=collapsed]/sidebar-wrapper:p-0 group-data-[state=collapsed]/sidebar-wrapper:gap-0",
           '[&>span:last-child]:truncate',
-          "group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:[&>span:last-child]:inline",
           "group-data-[state=collapsed]/sidebar-wrapper:[&>span:last-child]:hidden",
           className
         )}
@@ -624,7 +620,7 @@ const SidebarMenuAction = React.forwardRef<
         "peer-data-[size=sm]/menu-button:top-1",
         "peer-data-[size=default]/menu-button:top-2",
         "peer-data-[size=lg]/menu-button:top-2.5",
-        "group-data-[state=collapsed]/sidebar-wrapper:opacity-0 group-hover/sidebar-wrapper:opacity-100",
+        "group-data-[state=collapsed]/sidebar-wrapper:opacity-0",
         showOnHover &&
           "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active=true]/menu-button:text-sidebar-accent-foreground md:opacity-0",
         className
@@ -650,7 +646,7 @@ const SidebarMenuBadge = React.forwardRef<
       "peer-data-[size=sm]/menu-button:top-1",
       "peer-data-[size=default]/menu-button:top-1.5",
       "peer-data-[size=lg]/menu-button:top-2.5",
-      "group-data-[state=collapsed]/sidebar-wrapper:opacity-0 group-hover/sidebar-wrapper:opacity-100",
+      "group-data-[state=collapsed]/sidebar-wrapper:opacity-0",
       className
     )}
     {...props}
@@ -707,7 +703,7 @@ const SidebarMenuSub = React.forwardRef<
     data-sidebar="menu-sub"
     className={cn(
       "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5",
-      "group-data-[state=collapsed]/sidebar-wrapper:hidden group-hover/sidebar-wrapper:flex",
+      "group-data-[state=collapsed]/sidebar-wrapper:hidden",
       className
     )}
     {...props}
@@ -742,7 +738,7 @@ const SidebarMenuSubButton = React.forwardRef<
         "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
         size === "sm" && "text-xs",
         size === "md" && "text-sm",
-        "group-data-[state=collapsed]/sidebar-wrapper:hidden group-hover/sidebar-wrapper:flex",
+        "group-data-[state=collapsed]/sidebar-wrapper:hidden",
         className
       )}
       {...props}

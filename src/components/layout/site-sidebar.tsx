@@ -66,9 +66,9 @@ export function SiteSidebar() {
       collapsible="icon"
       variant="sidebar"
     >
-      <SidebarHeader className="h-14 items-center justify-center p-2">
+      <SidebarHeader className="h-14 flex items-center justify-center p-2">
         <Link href="/" className="flex items-center gap-2 font-semibold">
-          <Icons.logo className="h-6 w-auto text-sidebar-foreground group-data-[state=collapsed]:group-hover:opacity-0 group-data-[state=expanded]:opacity-100 transition-opacity duration-200" />
+          <Icons.logo className="h-6 w-auto text-sidebar-foreground opacity-0 group-data-[state=expanded]/sidebar-wrapper:opacity-100 transition-opacity duration-200" />
         </Link>
       </SidebarHeader>
       <SidebarContent className="flex-1">
@@ -107,19 +107,13 @@ export function SiteSidebar() {
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
-          <SidebarMenuItem>
-             <SidebarMenuButton onClick={toggleSidebar} tooltip={{children: state === 'expanded' ? 'Collapse' : 'Expand'}}>
-                <ChevronsRightLeft />
-                <span>{state === 'expanded' ? 'Collapse' : 'Expand'}</span>
-             </SidebarMenuButton>
-          </SidebarMenuItem>
         </SidebarMenu>
         <div className="flex items-center gap-3 p-3 border-t border-sidebar-border">
           <Avatar className="h-9 w-9">
             <AvatarImage src="https://picsum.photos/seed/1/100/100" data-ai-hint="person face" />
             <AvatarFallback>AD</AvatarFallback>
           </Avatar>
-          <div className="flex flex-col group-data-[state=collapsed]:group-hover:opacity-100 md:group-data-[state=collapsed]:opacity-0 transition-opacity duration-200">
+          <div className="flex flex-col group-data-[state=collapsed]/sidebar-wrapper:group-hover/sidebar-wrapper:opacity-100 md:group-data-[state=collapsed]/sidebar-wrapper:opacity-0 transition-opacity duration-200">
             <span className="text-sm font-medium text-sidebar-foreground">
               Alex Duran
             </span>
